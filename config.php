@@ -4,16 +4,15 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Ganti nilai di bawah ini sesuai kredensial database hosting / cloud kamu
-$host = "HOST_DATABASE_KAMU";
-$user = "USER_DATABASE_KAMU";
-$pass = "PASSWORD_DATABASE_KAMU";
-$db   = "db_kopi_paul"; // Sesuaikan jika nama database di panel berbeda
+$host = "sql306.infinityfree.com";
+$user = "if0_43041772";
+$pass = '525562Hekal';
+$db   = "if0_43041772_db_kopi_paul";
 
-$conn = mysqli_connect($host, $user, $pass, $db);
-
-if (!$conn) {
-    die("Koneksi Database Gagal: " . mysqli_connect_error());
+try {
+    $conn = mysqli_connect($host, $user, $pass, $db);
+} catch (mysqli_sql_exception $e) {
+    die("Koneksi Database Gagal: " . $e->getMessage());
 }
 
 // Fungsi Proteksi Halaman Admin
