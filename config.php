@@ -4,10 +4,11 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-$host = "localhost";
-$user = "root";
-$pass = "";
-$db   = "db_kopi_paul";
+// Ganti nilai di bawah ini sesuai kredensial database hosting / cloud kamu
+$host = "HOST_DATABASE_KAMU";
+$user = "USER_DATABASE_KAMU";
+$pass = "PASSWORD_DATABASE_KAMU";
+$db   = "db_kopi_paul"; // Sesuaikan jika nama database di panel berbeda
 
 $conn = mysqli_connect($host, $user, $pass, $db);
 
